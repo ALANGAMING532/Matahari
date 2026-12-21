@@ -1,0 +1,729 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Celebration</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg,#170c35,#42205d,#8e397a);
+  color: white;
+  overflow-x: hidden;
+  transition: .4s;
+}
+
+body.light {
+  background: linear-gradient(135deg,#ffe1ed,#e8d7ff,#fff0ce);
+  color: #542b63;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  padding: 12px 20px;
+  border-radius: 30px;
+  transition: .3s;
+  font-weight: bold;
+}
+
+button:hover {
+  transform: scale(1.07);
+}
+
+.main {
+  max-width: 1000px;
+  margin: auto;
+  padding: 25px;
+}
+
+section {
+  padding: 65px 15px;
+  text-align: center;
+}
+
+h1 {
+  font-size: clamp(35px,7vw,65px);
+  margin-bottom: 15px;
+  background: linear-gradient(90deg,#ffb6db,#ffe6a6,#d9a8ff);
+  color: transparent;
+  background-clip: text;
+}
+
+h2 {
+  font-size: 32px;
+  margin-bottom: 20px;
+}
+
+p {
+  line-height: 1.8;
+}
+
+.glass {
+  background: rgba(255,255,255,.10);
+  border: 1px solid rgba(255,255,255,.2);
+  backdrop-filter: blur(15px);
+  padding: 25px;
+  border-radius: 22px;
+  box-shadow: 0 10px 40px #0002;
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero p {
+  max-width: 550px;
+}
+
+.primary {
+  background: linear-gradient(45deg,#ff70b5,#a76aff);
+  color: white;
+  margin: 10px;
+}
+
+.secondary {
+  background: white;
+  color: #713a83;
+  margin: 10px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.envelope {
+  width: 200px;
+  height: 135px;
+  margin: 35px auto;
+  position: relative;
+  background: #ff9bc8;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 10px 30px #0004;
+}
+
+.envelope:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-left: 100px solid transparent;
+  border-right: 100px solid transparent;
+  border-top: 85px solid #ffcae2;
+  z-index: 2;
+}
+
+.envelope:after {
+  content: "💌";
+  position: absolute;
+  font-size: 35px;
+  left: 82px;
+  top: 55px;
+  z-index: 3;
+}
+
+.letter {
+  max-width: 600px;
+  margin: 20px auto;
+  animation: appear .8s ease;
+}
+
+@keyframes appear {
+  from {opacity:0; transform:translateY(30px)}
+  to {opacity:1; transform:translateY(0)}
+}
+
+.cake {
+  font-size: 115px;
+  margin: 20px;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%,100% {transform:translateY(0)}
+  50% {transform:translateY(-12px)}
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.photo {
+  height: 200px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: rgba(255,255,255,.15);
+  border: 2px solid #ffffff55;
+  position: relative;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo input {
+  position: absolute;
+  bottom: 8px;
+  left: 5%;
+  width: 90%;
+  font-size: 10px;
+  background: white;
+  color: black;
+  padding: 5px;
+  border-radius: 8px;
+}
+
+.timer {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 25px;
+}
+
+.time-box {
+  min-width: 80px;
+  padding: 20px 12px;
+  border-radius: 15px;
+  background: #ffffff20;
+}
+
+.time-box strong {
+  display: block;
+  font-size: 28px;
+}
+
+#fireworks {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  animation: floatUp 5s linear forwards;
+  pointer-events: none;
+  z-index: 10;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+  from {opacity:.15}
+  to {opacity:1}
+}
+
+textarea, input[type=text] {
+  width: 100%;
+  padding: 13px;
+  border-radius: 12px;
+  border: none;
+  margin: 8px 0;
+  font-family: inherit;
+}
+
+footer {
+  padding: 35px;
+  text-align: center;
+  opacity: .8;
+}
+
+#musicStatus {
+  font-size: 12px;
+  opacity: .8;
+  margin-top: 8px;
+}
+
+.message {
+  padding: 15px;
+  border-radius: 14px;
+  background: #ffffff18;
+  margin: 10px 0;
+  text-align: left;
+}
+
+@media(max-width:600px) {
+  section {padding:45px 10px}
+  .photo {height:160px}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+<div class="stars" id="stars"></div>
+
+<!-- PEMBUKAAN -->
+<div class="hero" id="opening">
+  <div style="font-size:65px">🎀</div>
+  <p>YOU ARE INVITED TO</p>
+  <h1>Birthday Party!</h1>
+  <p>A special day for someone very special.</p>
+
+  <div class="envelope" onclick="openLetter()"></div>
+  <p>Klik amplop untuk membuka surat 💌</p>
+
+  <div id="welcomeLetter" class="glass letter hidden">
+    <h2>Dear Special Person 💗</h2>
+    <p>
+      Hari ini adalah hari yang sangat istimewa.
+      Ada seseorang yang pantas mendapatkan
+      semua kebahagiaan di dunia ini.
+      Mari kita rayakan hari spesialmu!
+    </p>
+    <button class="primary" onclick="startParty()">
+      Buka Kejutan ✨
+    </button>
+  </div>
+</div>
+
+<div id="content" class="hidden">
+
+<!-- HEADER -->
+<section>
+  <p>✨ A SPECIAL CELEBRATION ✨</p>
+  <h1>Happy Birthday!</h1>
+  <h2 id="birthdayName">Someone Special ❤️</h2>
+  <p>Today is your beautiful day!</p>
+  <button class="primary" onclick="celebrate()">🎉 Celebrate!</button>
+</section>
+
+<!-- COUNTDOWN -->
+<section>
+  <div class="glass">
+    <h2>🎂 Birthday Countdown</h2>
+    <p>Menuju hari spesial berikutnya</p>
+
+    <div class="timer">
+      <div class="time-box">
+        <strong id="days">00</strong>Hari
+      </div>
+      <div class="time-box">
+        <strong id="hours">00</strong>Jam
+      </div>
+      <div class="time-box">
+        <strong id="minutes">00</strong>Menit
+      </div>
+      <div class="time-box">
+        <strong id="seconds">00</strong>Detik
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SURAT -->
+<section>
+  <h2>💌 A Little Letter</h2>
+  <div class="glass">
+    <h2>Untuk Kamu ❤️</h2>
+    <p>
+      Selamat ulang tahun untuk seseorang yang luar biasa.
+      Semoga setiap langkah yang kamu ambil selalu
+      membawa kebahagiaan, setiap impian bisa menjadi
+      kenyataan, dan setiap harimu dipenuhi hal-hal
+      indah yang tidak pernah kamu bayangkan sebelumnya.
+
+      Terima kasih sudah menjadi seseorang yang berharga.
+      Semoga kamu selalu dikelilingi orang-orang baik,
+      mendapatkan banyak kesempatan baru, dan memiliki
+      alasan untuk tersenyum setiap hari.
+
+      Jangan pernah berhenti bermimpi.
+      Dunia masih menyimpan begitu banyak keindahan
+      yang menunggu untuk kamu temukan.
+
+      Once again, HAPPY BIRTHDAY! 🎂💗
+    </p>
+  </div>
+</section>
+
+<!-- KUE -->
+<section>
+  <h2>🎂 Birthday Cake</h2>
+  <div class="glass">
+    <div class="cake" id="cake">🎂</div>
+    <p id="candleText">Make a wish! ✨</p>
+    <button class="primary" onclick="blowCandle()">
+      🌬️ Tiup Lilin
+    </button>
+    <button class="secondary" onclick="resetCake()">
+      🔥 Nyalakan Lagi
+    </button>
+  </div>
+</section>
+
+<!-- GALERI -->
+<section>
+  <h2>📸 Beautiful Memories</h2>
+  <p>Tambahkan foto-foto kenangan di sini.</p>
+
+  <div class="grid" id="gallery"></div>
+  <p style="margin-top:15px;font-size:12px">
+    Klik tombol pilih foto di setiap kotak untuk mengganti foto.
+  </p>
+</section>
+
+<!-- MUSIK -->
+<section>
+  <h2>🎵 Birthday Music</h2>
+  <div class="glass">
+    <div style="font-size:50px">🎶</div>
+    <p>Play your favorite birthday song!</p>
+
+    <input type="file" id="musicFile" accept="audio/*">
+    <br>
+    <button class="primary" onclick="playMusic()">▶ Play</button>
+    <button class="secondary" onclick="pauseMusic()">⏸ Pause</button>
+    <p id="musicStatus">Belum ada lagu dipilih.</p>
+  </div>
+</section>
+
+<!-- KEJUTAN -->
+<section>
+  <h2>🎁 Surprise Box</h2>
+  <div class="glass">
+    <div style="font-size:90px" id="gift">🎁</div>
+    <p id="surpriseText">Ada kejutan spesial untukmu!</p>
+    <button class="primary" onclick="openGift()">
+      Buka Hadiah!
+    </button>
+  </div>
+</section>
+
+<!-- BUKU TAMU -->
+<section>
+  <h2>💗 Birthday Wishes</h2>
+  <div class="glass">
+    <p>Tulis ucapan dan doa terbaikmu.</p>
+    <input type="text" id="guestName" placeholder="Nama kamu...">
+    <textarea id="guestMessage" rows="4"
+    placeholder="Tulis ucapan ulang tahun..."></textarea>
+    <button class="primary" onclick="addWish()">
+      Kirim Ucapan 💌
+    </button>
+    <div id="wishList"></div>
+  </div>
+</section>
+
+<!-- TEMA -->
+<section>
+  <h2>🎨 Customize Website</h2>
+  <div class="glass">
+    <button class="primary" onclick="changeTheme('pink')">🌸 Pink</button>
+    <button class="primary" onclick="changeTheme('blue')">💙 Blue</button>
+    <button class="primary" onclick="changeTheme('purple')">💜 Purple</button>
+    <button class="secondary" onclick="toggleLight()">☀️ Mode Terang/Gelap</button>
+  </div>
+</section>
+
+<!-- SHARE -->
+<section>
+  <h2>🌟 Share The Happiness</h2>
+  <div class="glass">
+    <p>Bagikan halaman ulang tahun ini kepada teman-teman!</p>
+    <button class="primary" onclick="shareWebsite()">📤 Share Website</button>
+    <button class="secondary" onclick="window.print()">🖨️ Print</button>
+    <button class="secondary" onclick="goTop()">⬆️ Back To Top</button>
+  </div>
+</section>
+
+<footer>
+  <h2>Made With Love 💗</h2>
+  <p>Once again, Happy Birthday!</p>
+  <p>May your life always be full of happiness ✨</p>
+  <p>© Birthday Celebration</p>
+</footer>
+
+</div>
+
+<audio id="music" loop></audio>
+
+<script>
+
+// PEMBUKAAN
+function openLetter() {
+  document.getElementById("welcomeLetter")
+    .classList.remove("hidden");
+}
+
+function startParty() {
+  document.getElementById("opening").style.display="none";
+  document.getElementById("content").classList.remove("hidden");
+  celebrate();
+}
+
+// FOTO GALERI
+const gallery = document.getElementById("gallery");
+
+for(let i=1;i<=10;i++) {
+  const box=document.createElement("div");
+  box.className="photo";
+  box.innerHTML=`
+    <img id="img${i}"
+    src="https://placehold.co/400x500/efb4d5/ffffff?text=Photo+${i}"
+    alt="Foto kenangan ${i}">
+    <input type="file" accept="image/*"
+    onchange="changePhoto(event,${i})">
+  `;
+  gallery.appendChild(box);
+}
+
+function changePhoto(event,id) {
+  const file=event.target.files[0];
+  if(!file) return;
+
+  const reader=new FileReader();
+  reader.onload=e=>{
+    document.getElementById("img"+id).src=e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+// KUE
+function blowCandle() {
+  document.getElementById("cake").innerHTML="🎂";
+  document.getElementById("candleText").innerHTML=
+    "Wish granted! Semoga semua impianmu terwujud! 💗";
+  celebrate();
+}
+
+function resetCake() {
+  document.getElementById("cake").innerHTML="🎂🕯️";
+  document.getElementById("candleText").innerHTML="Make a wish! ✨";
+}
+
+// HADIAH
+function openGift() {
+  document.getElementById("gift").innerHTML="💝";
+  document.getElementById("surpriseText").innerHTML=
+    "Kejutan terbesar adalah semoga kamu selalu bahagia, sehat, dan dikelilingi cinta! ❤️";
+  celebrate();
+}
+
+// MUSIK
+const audio=document.getElementById("music");
+
+document.getElementById("musicFile").onchange=function() {
+  const file=this.files[0];
+  if(!file) return;
+  audio.src=URL.createObjectURL(file);
+  document.getElementById("musicStatus").innerText=
+    "Lagu: "+file.name;
+};
+
+function playMusic() {
+  if(!audio.src) {
+    alert("Pilih file musik terlebih dahulu!");
+    return;
+  }
+  audio.play();
+}
+
+function pauseMusic() {
+  audio.pause();
+}
+
+// UCAPAN
+function addWish() {
+  const name=document.getElementById("guestName").value.trim();
+  const msg=document.getElementById("guestMessage").value.trim();
+
+  if(!name || !msg) {
+    alert("Isi nama dan ucapan terlebih dahulu!");
+    return;
+  }
+
+  const card=document.createElement("div");
+  card.className="message";
+
+  const title=document.createElement("strong");
+  title.textContent="💗 "+name;
+
+  const paragraph=document.createElement("p");
+  paragraph.textContent=msg;
+
+  card.append(title,paragraph);
+  document.getElementById("wishList").prepend(card);
+
+  document.getElementById("guestName").value="";
+  document.getElementById("guestMessage").value="";
+}
+
+// TEMA
+function changeTheme(color) {
+  const themes={
+    pink:["#170c35","#42205d","#8e397a"],
+    blue:["#071c3d","#174a78","#397fbd"],
+    purple:["#190c39","#55217c","#963b9b"]
+  };
+
+  document.body.style.background=
+    `linear-gradient(135deg,${themes[color].join(",")})`;
+}
+
+function toggleLight() {
+  document.body.classList.toggle("light");
+}
+
+// COUNTDOWN
+// Ganti tanggal sesuai ulang tahun berikutnya.
+const birthdayDate=new Date("2027-11-15T00:00:00");
+
+function updateCountdown() {
+  let now=new Date();
+  let target=new Date(birthdayDate);
+
+  target.setFullYear(now.getFullYear());
+
+  if(target<=now) target.setFullYear(now.getFullYear()+1);
+
+  let diff=target-now;
+
+  document.getElementById("days").innerText=
+    Math.floor(diff/86400000);
+
+  document.getElementById("hours").innerText=
+    Math.floor(diff/3600000)%24;
+
+  document.getElementById("minutes").innerText=
+    Math.floor(diff/60000)%60;
+
+  document.getElementById("seconds").innerText=
+    Math.floor(diff/1000)%60;
+}
+
+setInterval(updateCountdown,1000);
+updateCountdown();
+
+// CONFETTI
+function celebrate() {
+  const canvas=document.getElementById("fireworks");
+  const ctx=canvas.getContext("2d");
+
+  canvas.width=window.innerWidth;
+  canvas.height=window.innerHeight;
+
+  let particles=[];
+
+  for(let i=0;i<160;i++) {
+    particles.push({
+      x:Math.random()*canvas.width,
+      y:-20-Math.random()*canvas.height,
+      size:Math.random()*7+3,
+      speed:Math.random()*5+2,
+      color:["#ff79bb","#ffe08a","#b99aff","#ffffff"]
+      [Math.floor(Math.random()*4)]
+    });
+  }
+
+  let frames=0;
+
+  function draw() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    particles.forEach(p=>{
+      ctx.fillStyle=p.color;
+      ctx.fillRect(p.x,p.y,p.size,p.size);
+      p.y+=p.speed;
+      p.x+=Math.sin(p.y/25);
+    });
+
+    frames++;
+    if(frames<180) requestAnimationFrame(draw);
+    else ctx.clearRect(0,0,canvas.width,canvas.height);
+  }
+
+  draw();
+}
+
+// HATI TERBANG
+setInterval(()=>{
+  const heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML=["💗","💖","💕","✨","🌸"]
+    [Math.floor(Math.random()*5)];
+
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(15+Math.random()*25)+"px";
+
+  document.body.appendChild(heart);
+
+  setTimeout(()=>heart.remove(),5000);
+},500);
+
+// BINTANG
+for(let i=0;i<90;i++) {
+  const star=document.createElement("div");
+  star.className="star";
+  star.style.left=Math.random()*100+"%";
+  star.style.top=Math.random()*100+"%";
+  star.style.width=(Math.random()*3+1)+"px";
+  star.style.height=star.style.width;
+  star.style.animationDelay=Math.random()*3+"s";
+  document.getElementById("stars").appendChild(star);
+}
+
+// SHARE
+function shareWebsite() {
+  if(navigator.share) {
+    navigator.share({
+      title:"Happy Birthday!",
+      text:"Ada kejutan ulang tahun spesial untukmu!",
+      url:location.href
+    });
+  } else {
+    navigator.clipboard.writeText(location.href);
+    alert("Link website berhasil disalin!");
+  }
+}
+
+function goTop() {
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+</script>
+</body>
+</html>
