@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MATAHAIII</title>
+</head>
+<body>
+    <!-- CSS -->
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 20px;
+        }
+        h1 {
+            text-align: center;
+        }
+        h4 {
+            text-align: center;
+        }
+
+        /* Novel Text */
+        .novel-text p {
+  font-family: 'Georgia', 'Times New Roman', serif; 
+  font-size: 1.125rem; 
+  line-height: 1.8; 
+  margin-bottom: 1.25em;
+  text-align: justify; 
+  text-indent: 2em; 
+  word-spacing: 0.05em;
+  hyphens: auto; 
+}
+
+.novel-text p:first-of-type {
+  text-indent: 0;
+}
+
+.judul-episode {
+  font-family: 'UnifrakturMaguntia', cursive;
+  font-size: 38px;
+  font-weight: normal;
+  text-align: center;
+  letter-spacing: 2px;
+  color: transparent;
+  -webkit-text-stroke: 1px #111111;
+  margin: 30px 0;
+}
+ </style>
+  <link rel="preconnect" href="https://googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://googleapis.com" rel="stylesheet">
+
+<h2 class="judul-episode">Episode 2</h2>
+
+<h2>coming soon - coming soon - coming soon -comin</h2>
+
+    <div class="novel-text">
+    <p></p>
+</div>
+
+<!-- Navigasi Bawah yang Terhubung ke File HTML Lain -->
+<nav class="novel-pagination" aria-label="Navigasi Halaman Novel">
+  
+  <!-- Tombol Kiri: Sebelum (Arahkan ke file sebelumnya, atau beri class 'disabled' jika di hal 1) -->
+  <a href="novel.html" class="nav-arrow-btn">
+    <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+    <span>Sebelum</span>
+  </a>
+
+  <!-- Nomor 1 di Tengah (Bisa Dipencet untuk ke Halaman Utama / Daftar Isi) -->
+  <div class="page-center">
+    <span class="ornament">❧</span>
+    <a href="daftar-isi.html" class="page-num-btn" title="Kembali ke Daftar Isi">
+      3</a>
+    <span class="ornament flip">❧</span>
+  </div>
+
+  <!-- Tombol Kanan: Sesudah (Arahkan ke halaman-2.html) -->
+  <a href="dex.html" class="nav-arrow-btn">
+    <span>Sesudah</span>
+    <svg viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+  </a>
+
+</nav>
+
+<style>
+  .novel-pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 650px;
+    margin: 40px auto 0 auto;
+    padding: 18px 24px;
+    background: linear-gradient(to bottom, #faf6ee, #f2ebe0);
+    border-top: 2px double #c9b99f;
+    border-bottom: 2px double #c9b99f;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(74, 59, 44, 0.08);
+    font-family: 'Georgia', 'Times New Roman', serif;
+  }
+
+  /* Gaya Link Panah Sebelum & Sesudah */
+  .nav-arrow-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    background-color: #fffdf9;
+    color: #5c4938;
+    border: 1px solid #cbbba0;
+    border-radius: 25px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none; /* Menghilangkan garis bawah link */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    transition: all 0.25s ease;
+  }
+
+  .nav-arrow-btn svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+    transition: transform 0.25s ease;
+  }
+
+  .nav-arrow-btn:hover {
+    background-color: #5c4938;
+    color: #fffdf9;
+    border-color: #5c4938;
+    box-shadow: 0 4px 10px rgba(92, 73, 56, 0.25);
+  }
+
+  .nav-arrow-btn:first-child:hover svg {
+    transform: translateX(-3px);
+  }
+
+  .nav-arrow-btn:last-child:hover svg {
+    transform: translateX(3px);
+  }
+
+  /* Gaya jika tombol dinonaktifkan (misal 'Sebelum' di halaman 1) */
+  .nav-arrow-btn.disabled {
+    opacity: 0.45;
+    pointer-events: none; /* Tidak bisa diklik */
+  }
+
+  /* Bagian Tengah (Ornamen + Nomor 1) */
+  .page-center {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .ornament {
+    color: #a89479;
+    font-size: 18px;
+    user-select: none;
+  }
+
+  .ornament.flip {
+    display: inline-block;
+    transform: scaleX(-1);
+  }
+
+  /* Gaya Link Nomor 1 di Tengah */
+  .page-num-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: radial-gradient(circle at top left, #ffffff, #ebe2d3);
+    color: #4a3b2c;
+    font-size: 18px;
+    font-weight: bold;
+    text-decoration: none; /* Menghilangkan garis bawah link */
+    border: 2px solid #b5a184;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12), inset 0 0 0 3px #fdfbf7;
+    transition: all 0.25s ease;
+  }
+
+  .page-num-btn:hover {
+    background: #5c4938;
+    color: #ffffff;
+    border-color: #5c4938;
+    transform: scale(1.1);
+    box-shadow: 0 5px 14px rgba(92, 73, 56, 0.3);
+  }
+
+  @media (max-width: 480px) {
+    .novel-pagination {
+      padding: 14px 12px;
+    }
+    .nav-arrow-btn {
+      padding: 8px 14px;
+      font-size: 14px;
+    }
+    .ornament {
+      display: none;
+    }
+  }
+</style>
+
+</body>
+</html>
